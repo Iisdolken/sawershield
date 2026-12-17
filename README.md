@@ -2,6 +2,8 @@
 
 **BNB Chain Privacy Hackathon · AnomaPay Track ("Onchain Privacy Made Easy")**
 
+🌐 Live demo: https://iisdolken.github.io/sawershield/ · 🎬 Pitch video: see X post
+
 "Sawer" is the Indonesian word for tipping a performer. Millions of Southeast Asian
 creators receive live-stream tips — but a normal wallet tip exposes the fan's balance,
 history and counterparties to anyone with a block explorer, forever.
