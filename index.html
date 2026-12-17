@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SawerShield — Private Creator Tips on AnomaPay</title>
+<meta name="description" content="SawerShield turns AnomaPay shielded transfers into one-link private creator tips and bill-splitting. Tip like cash, onchain. BNB Chain Privacy Hackathon, AnomaPay track.">
+<meta property="og:title" content="SawerShield — Tip like cash, onchain">
+<meta property="og:description" content="Private creator tips + bill-splitting with AnomaPay shielded transfers. Amount, sender and receiver hidden; validity proven with ZK.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<style>
+:root{--bg:#0b0f1a;--card:#141b2e;--line:#263154;--txt:#eef2ff;--mut:#9fb0d8;--acc:#ffd166;--acc2:#6ee7b7;--bad:#ff7b7b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#24356e,transparent),var(--bg);color:var(--txt)}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px 70px}h1{font-size:clamp(34px,6vw,62px);line-height:1.02;margin:10px 0}h2{margin-top:44px;font-size:30px}h3{margin:0 0 8px}
+p{color:var(--mut);line-height:1.6}.badge{display:inline-block;background:#1d2a4d;border:1px solid var(--line);padding:6px 12px;border-radius:999px;color:var(--acc);font-weight:700;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+button{background:var(--acc);color:#1a1400;border:0;padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer}button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e1526;color:var(--txt);margin:6px 0 14px}
+label{font-size:13px;color:var(--mut);font-weight:700}.mono{font-family:ui-monospace,monospace;word-break:break-all;background:#0e1526;border:1px dashed var(--line);padding:12px;border-radius:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.pill{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}.pub{background:#3a1d1d;color:var(--bad)}.priv{background:#123527;color:var(--acc2)}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:12px;text-align:left}th{color:var(--acc)}
+.step{opacity:.35;transition:.3s}.step.on{opacity:1;border-color:var(--acc2)} .big{font-size:34px;font-weight:900;color:var(--acc)}
+code{color:var(--acc2)}pre{overflow:auto;background:#0e1526;padding:16px;border-radius:12px;border:1px solid var(--line)}
+footer{color:var(--mut);margin-top:50px;font-size:14px}
+</style></head><body><div class="wrap">
+<span class="badge">BNB Chain Privacy Hackathon · AnomaPay Track</span>
+<h1>SawerShield 🛡️<br>Tip creators privately.<br><span style="color:var(--acc)">Like cash, onchain.</span></h1>
+<p>Creators in Southeast Asia get “sawer” tips live on stream — but a normal wallet tip exposes the fan’s balance, history and every other payment to the whole internet. SawerShield turns AnomaPay shielded transfers into a one-link tipping page: fans tip privately, creators receive privately, and nobody can profile either side from a block explorer.</p>
+<div class="row"><button onclick="document.getElementById('create').scrollIntoView({behavior:'smooth'})">Create a tip link</button>
+<button class="ghost" onclick="document.getElementById('sim').scrollIntoView({behavior:'smooth'})">See public vs shielded</button></div>
+
+<h2 id="sim">1 · The problem, side by side</h2>
+<div class="grid">
+<div class="card"><span class="pill pub">PUBLIC WALLET TIP</span><h3 style="margin-top:12px">What anyone sees</h3>
+<p class="mono">From: 0xFan…9f3a<br>To: 0xCreator…77b1<br>Amount: 50 USDT<br>Fan balance: 12,480 USDT<br>Fan history: 214 txs, salary, trades…</p>
+<p>One tip doxxes the fan’s entire financial life — forever.</p></div>
+<div class="card"><span class="pill priv">SAWERSHIELD · ANOMAPAY</span><h3 style="margin-top:12px">What anyone sees</h3>
+<p class="mono">Shielded pool update<br>Sender: hidden · Receiver: hidden<br>Amount: hidden · Token: hidden<br>Proof: valid ✓</p>
+<p>Only fan and creator know the tip. The chain only verifies a zero-knowledge proof.</p></div>
+</div>
+
+<h2 id="create">2 · Create your private tip link</h2>
+<div class="grid"><div class="card">
+<label>Creator name</label><input id="name" value="JoStream">
+<label>Suggested tip (USDT)</label><input id="amt" type="number" value="5" min="1">
+<label>Network</label><select id="net"><option>BNB Smart Chain</option><option>Ethereum</option><option>Arbitrum</option></select>
+<label>Thank-you message</label><input id="msg" value="Makasih banyak! 🙏">
+<button onclick="makeLink()">Generate tip link</button>
+<p id="out" class="mono" style="margin-top:14px">Your link will appear here…</p>
+<button class="ghost" onclick="copyLink()">Copy link</button>
+</div>
+<div class="card"><h3>Privacy preview</h3><p>When a fan opens your link and tips:</p>
+<table><tr><th>Data</th><th>Public</th><th>Creator</th></tr>
+<tr><td>Tip amount</td><td>Hidden</td><td>Visible</td></tr>
+<tr><td>Fan identity / wallet</td><td>Hidden</td><td>Only if fan shares a name</td></tr>
+<tr><td>Creator balance & income</td><td>Hidden</td><td>Visible</td></tr>
+<tr><td>Proof the payment is valid</td><td>Verifiable ✓</td><td>Verifiable ✓</td></tr></table>
+<p style="font-size:13px">Demo note: this page simulates the flow. Production uses the Anoma App SDK (<code>@anomaorg/anoma-app-sdk</code>) — see integration plan below. No real funds move here.</p>
+</div></div>
+
+<h2>3 · Split a bill — privately, in one transaction</h2>
+<div class="card"><div class="grid">
+<div><label>Total bill (USDT)</label><input id="bill" type="number" value="120"></div>
+<div><label>People</label><input id="people" type="number" value="4" min="2"></div>
+</div><button onclick="split()">Split it</button>
+<p id="splitOut" class="mono" style="margin-top:14px">—</p>
+<p>AnomaPay’s SDK supports multiple receivers in a single atomic shielded transaction (<code>addReceiver</code> per person), so a whole group settles at once — with no public “who paid whom” graph.</p></div>
+
+<h2>4 · How a shielded tip flows</h2>
+<div class="grid" id="steps">
+<div class="card step"><div class="big">Mint</div><p>Fan deposits USDT from their EVM wallet into the AnomaPay shielded pool (Permit2 → forwarder contract). A private resource encrypted to the fan is created.</p></div>
+<div class="card step"><div class="big">Transfer</div><p>Shielded → shielded send to the creator’s pay address. Amount and parties are invisible onchain; a ZK proof (~15–60s proving) guarantees validity. Gas can be paid in the token itself.</p></div>
+<div class="card step"><div class="big">Burn</div><p>Creator withdraws to any EVM wallet whenever they like — unlinkable to the tips they received.</p></div>
+</div>
+<p style="margin-top:14px"><button onclick="playFlow()">▶ Simulate the flow</button> <span id="flowMsg"></span></p>
+
+<h2>5 · Confidentiality design</h2>
+<div class="card"><table>
+<tr><th>Question</th><th>Answer</th></tr>
+<tr><td>What stays private?</td><td>Sender, receiver, amount, token and metadata of shielded transfers; individual balances inside the pool.</td></tr>
+<tr><td>Who can still see it?</td><td>Only the two parties to a tip. The pool’s total balance is public; ownership inside it is not.</td></tr>
+<tr><td>How can anyone verify the rules?</td><td>Every transfer carries a zero-knowledge proof verified by the Anoma Protocol Adapter contract onchain — invalid payments simply cannot settle.</td></tr>
+<tr><td>What breaks if this were public?</td><td>Fans get profiled and targeted, creators’ income becomes public, and tipping stops feeling like cash. Confidentiality is the product.</td></tr>
+</table></div>
+
+<h2>6 · Integration plan (Anoma App SDK)</h2>
+<div class="card"><pre>// One atomic shielded transaction, many receivers —
+// perfect for bill-splitting and creator payout batches.
+import { TransferBuilder, TransferBackendClient,
+         ParametersDraftResolver, PayloadBuilder,
+         decodePayAddress } from "@anomaorg/anoma-app-sdk";
+
+const resolver = new ParametersDraftResolver(builder, keyring);
+for (const fan of recipients) {
+  resolver.addReceiver({
+    type: "AnomaAddress",
+    userPublicKeys: decodePayAddress(fan.payAddress),
+    quantity: fan.amount, token,
+  });
+}
+const resolved = resolver.build(resources, chain.forwarderAddress);
+const parameters = new PayloadBuilder(resolved)
+  .withAuthorization(keyring.authorityKeyPair.privateKey).build();
+const backend = new TransferBackendClient("https://backend.anoma.money");
+const { transaction_hash } = await backend.transfer(parameters);</pre>
+<p>Roadmap: (1) this interactive demo, (2) SDK wiring on BNB Smart Chain with USDT, (3) stream overlay alerts that show a name + message but never an amount or wallet, (4) recurring supporter subscriptions via shielded transfers.</p></div>
+
+<h2>FAQ</h2>
+<div class="grid">
+<div class="card"><h3>Is this a mixer?</h3><p>No. SawerShield is a payments experience on AnomaPay’s shielded pool: self-custody, ZK-verified, built for everyday tips and payouts.</p></div>
+<div class="card"><h3>Do fans need gas tokens?</h3><p>No — AnomaPay has gas abstraction: fees can be paid in the token being sent.</p></div>
+<div class="card"><h3>Which chains?</h3><p>AnomaPay V1 is live on BNB Smart Chain, Ethereum, Arbitrum, Monad and Stable, supporting USDT, USDC and more.</p></div>
+</div>
+<footer>SawerShield — built for the AnomaPay track, BNB Chain Privacy Hackathon. “Sawer” is the Indonesian word for tipping a performer. Demo simulation; no real funds move on this page.</footer>
+</div>
+<script>
+let link="";
+function makeLink(){const n=document.getElementById('name').value.trim()||'creator';
+const a=document.getElementById('amt').value;const net=document.getElementById('net').value;
+link=`https://sawershield.app/tip/${encodeURIComponent(n)}?amount=${a}&token=USDT&chain=${encodeURIComponent(net)}`;
+document.getElementById('out').textContent=link;}
+function copyLink(){if(!link)makeLink();navigator.clipboard&&navigator.clipboard.writeText(link);
+document.getElementById('out').textContent=link+"  ✓ copied";}
+function split(){const b=+document.getElementById('bill').value,p=Math.max(2,+document.getElementById('people').value);
+document.getElementById('splitOut').textContent=
+`${p} people × ${(b/p).toFixed(2)} USDT = ${b.toFixed(2)} USDT · 1 shielded transaction · 0 public payment graph`;}
+function playFlow(){const s=document.querySelectorAll('#steps .step');const m=document.getElementById('flowMsg');
+s.forEach(x=>x.classList.remove('on'));let i=0;const labels=['Minting into shielded pool…','ZK proof generating… shielded transfer sent ✓','Creator can burn to any wallet, unlinkably ✓'];
+const t=setInterval(()=>{if(i>0)s[i-1].classList.remove('on');if(i>=3){clearInterval(t);m.textContent='Done — tip delivered privately 🎉';return;}
+s[i].classList.add('on');m.textContent=labels[i];i++;},1400);}
+makeLink();split();
+</script></body></html>
